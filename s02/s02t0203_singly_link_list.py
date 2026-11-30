@@ -58,6 +58,7 @@ class SinglyLinkedList:
                 self.tail = new_node
             # Incremento en 1 el tamaño
             self.size += 1
+            return
         # Creando variables de control para las inserciones intermedias
         current = self.head
         prev = None
@@ -76,21 +77,39 @@ class SinglyLinkedList:
             return
 
         # Si llegamos a una posicion intermedia
-        # TODO: 
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+
+    def print_list(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
+
 
 # ! Creo funcion principal
 def main():
     #Creando una instancia de una lista enlazada
     My_List = SinglyLinkedList()
     #Agregamos elementos de la lista
-    My_List.append(30)
-    My_List.append(59)
-    My_List.append(80)
-    My_List.append(100)
+    My_List.append("Strong bread flour")
+    My_List.append("Fresh baker´s yeast")
+    My_List.append("Sugar")
+    My_List.append("Eggs")
+
+    #Imprimiendo lista 
+    My_List.print_list()
+
+    print("\n---Insertando dato intermedio---")
+
+    My_List.append_at_location("salt", 2)
+
+    My_List.print_list()
 
     #Recorrer la lista 
-    for value in My_List.head.iter():
-        print(f"{value},")
+    #for value in My_List.head.iter():
+        #print(f"{value},")
 
     # 2 Coloco el codigo en ejcutable
     #test_node = Node("Prueba")
