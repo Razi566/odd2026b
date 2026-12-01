@@ -8,6 +8,14 @@ class SinglyLinkedList:
         self.head = None
         self.tail = None
         self.size = 0
+
+    # Busqueda de datos en la lista 
+    def search(self, data):
+        for value in self.head.iter():
+            if value.lower() == data.lower():
+                return value
+            return None
+
     # Metodo de insercion de Nodo en la lista
     def append(self, data):
         # Creo el nodo 
@@ -106,6 +114,15 @@ def main():
     My_List.append_at_location("salt", 2)
 
     My_List.print_list()
+
+    # Probando la funcion de busqueda
+    data_to_search = ["Salt", "Pepper", "Sugar"]
+    for data in data_to_search:
+        foud_value = My_List.search(data)
+        if foud_value:
+            print(f"✔Se encontro en la lista: {foud_value}")
+        else:
+            print(f"❌Elemento no encontrado: {data}")
 
     #Recorrer la lista 
     #for value in My_List.head.iter():
